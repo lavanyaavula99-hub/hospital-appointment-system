@@ -1,0 +1,58 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Appointment</title>
+    <link rel="stylesheet"href="{%static 'appointments/static.css'%}">
+    <style>
+        body {
+            background: steelblue;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: Arial;
+        }
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            width: 380px;
+            text-align: center;
+        }
+        h2 { color: steelblue; }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid lightgray;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: orange;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>✏️ Update Appointment</h2>
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="name" value="{{ appointment.name }}" required>
+            <input type="text" name="disease" value="{{ appointment.disease }}" required>
+            <input type="date" name="date" value="{{ appointment.date }}" required>
+            <button type="submit">Update</button>
+        </form>
+        <br>
+        <a href="/appointments/">← Back</a>
+    </div>
+</body>
+</html>

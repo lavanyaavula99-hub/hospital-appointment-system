@@ -1,0 +1,225 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: steelblue;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.card {
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    width: 400px;
+    text-align: center;
+    box-shadow: 0px 4px 15px gray;
+}
+
+h1, h2, h3 {
+    color: steelblue;
+    margin-bottom: 15px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: 1px solid lightgray;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+input:focus {
+    border-color: steelblue;
+    outline: none;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: steelblue;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button:hover {
+    background: dodgerblue;
+}
+
+a {
+    color: steelblue;
+    text-decoration: none;
+}
+
+.error {
+    color: red;
+    margin-bottom: 10px;
+}
+
+.btn-doctor {
+    background: white;
+    color: steelblue;
+    padding: 15px 30px;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-patient {
+    background: tomato;
+    color: white;
+    padding: 15px 30px;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.confirm-btn {
+    display: block;
+    margin-top: 10px;
+    background: steelblue;
+    color: white;
+    padding: 10px;
+    border-radius: 8px;
+    text-decoration: none;
+    text-align: center;
+}
+
+.sidebar {
+    height: 100vh;
+    background: steelblue;
+    position: fixed;
+    width: 240px;
+    padding: 20px 0;
+    top: 0;
+    left: 0;
+}
+
+.sidebar-brand {
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 22px;
+    font-weight: bold;
+    border-bottom: 1px solid lightblue;
+    margin-bottom: 20px;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.sidebar a:hover {
+    background: dodgerblue;
+}
+
+.main-content {
+    margin-left: 240px;
+    padding: 30px;
+    min-height: 100vh;
+    background: lightgray;
+}
+
+.topbar {
+    background: white;
+    padding: 15px 25px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.stat-card .number {
+    font-size: 42px;
+    font-weight: bold;
+    color: steelblue;
+}
+
+.stat-card .label {
+    color: gray;
+    font-size: 14px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+}
+
+th {
+    background: steelblue;
+    color: white;
+    padding: 12px 15px;
+    text-align: left;
+}
+
+td {
+    padding: 12px 15px;
+    border-bottom: 1px solid lightgray;
+}
+
+tr:hover {
+    background: aliceblue;
+}
+
+.btn-edit {
+    background: orange;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 13px;
+    margin-right: 5px;
+}
+
+.btn-cancel {
+    background: red;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.logout-btn {
+    position: absolute;
+    bottom: 30px;
+    left: 0;
+    right: 0;
+    text-align: center;
+}
+
+.logout-btn a {
+    background: lightblue;
+    color: steelblue;
+    padding: 10px 30px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}

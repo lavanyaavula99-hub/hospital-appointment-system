@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Confirmed</title>
+    <link rel="stylesheet"href="{%static 'appointments/static.css'%}">
+    <style>
+        body {
+            background: steelblue;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: Arial;
+        }
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            width: 380px;
+            text-align: center;
+        }
+        h2 { color: green; }
+        a {
+            display: block;
+            margin-top: 10px;
+            background: steelblue;
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div style="font-size: 60px">✅</div>
+        <h2>Appointment Booked!</h2>
+        <p><b>Name:</b> {{ name }}</p>
+        <p><b>Disease:</b> {{ disease }}</p>
+        <p><b>Date:</b> {{ date }}</p>
+        <a href="/patient/">Book Another</a>
+        <a href="/">Back to Home</a>
+    </div>
+</body>
+</html>

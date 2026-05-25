@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MediCare Hospital</title>
+    <style>
+        body {
+            background: steelblue;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: Arial;
+            color: white;
+            text-align: center;
+        }
+        h1 { font-size: 36px; margin: 10px 0; }
+        p { margin-bottom: 30px; }
+        .buttons { display: flex; gap: 20px; justify-content: center; }
+        a {
+            padding: 15px 30px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .doctor { background: white; color: steelblue; }
+        .patient { background: tomato; color: white; }
+    </style>
+</head>
+<body>
+    <div>
+        <div style="font-size: 60px">🏥</div>
+        <h1>MediCare Hospital</h1>
+        <p>Appointment System</p>
+        <div class="buttons">
+            <a href="/doctor/login/" class="doctor">🩺 Doctor Login</a>
+            <a href="/patient/" class="patient">🧑 Book Appointment</a>
+        </div>
+    </div>
+</body>
+</html>
