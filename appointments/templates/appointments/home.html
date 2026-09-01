@@ -2,106 +2,49 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>MediCare Hospital</title>
-  <link rel="stylesheet"href="{%static 'appointments/static.css'%}">
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      min-height: 100vh;
-      background: linear-gradient(135deg, #0a3d62, #1a6a9a, #0f4f7a);
-      font-family: 'Segoe UI', sans-serif;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      color: white;
-    }
-    .cross {
-      width: 80px; height: 80px;
-      background: white; border-radius: 50%;
-      display: flex; align-items: center;
-      justify-content: center;
-      margin: 0 auto 1.5rem;
-      font-size: 40px; color: #e74c3c;
-    }
-    h1 { font-size: 2rem; }
-    .subtitle {
-      color: rgba(255,255,255,0.65);
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      font-size: 13px; margin: 0.4rem 0 1rem;
-    }
-    .divider {
-      width: 50px; height: 2px;
-      background: #e74c3c;
-      margin: 0 auto 1rem; border-radius: 2px;
-    }
-    .tagline {
-      color: rgba(255,255,255,0.75);
-      max-width: 380px; line-height: 1.6; margin-bottom: 2rem;
-    }
-    .login-btn {
-      background: #e74c3c; color: white;
-      border: none; padding: 13px 36px;
-      border-radius: 999px; font-size: 16px;
-      cursor: pointer;
-    }
-    
-    .choice { display: none; margin-top: 1.5rem; }
-    .choice.show { display: flex; gap: 16px; justify-content: center; }
-    .choice-card {
-      background: rgba(255,255,255,0.1);
-      border: 1px solid rgba(255,255,255,0.25);
-      border-radius: 16px; padding: 1.5rem;
-      text-decoration: none; color: white;
-      min-width: 130px; transition: all 0.2s;
-    }
-    .choice-card:hover {
-      background: rgba(255,255,255,0.2);
-      transform: translateY(-3px);
-    }
-    .choice-card .icon { font-size: 30px; margin-bottom: 0.5rem; }
-    footer {
-      position: fixed; bottom: 0; width: 100%;
-      border-top: 1px solid rgba(255,255,255,0.1);
-      color: rgba(255,255,255,0.35);
-      font-size: 12px; padding: 0.75rem;
-    }
-    
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCare Hospital - Appointment System</title>
+    <link rel="stylesheet" href="{% static 'appointments/home.css' %}">
 </head>
 <body>
-  
-  <div class="cross">➕</div>
-  <h1>MediCare Hospital</h1>
-  <p class="subtitle">Appointment System</p>
-  <div class="divider"></div>
-  <p class="tagline">Compassionate care, seamless scheduling. Book your appointment in minutes.</p>
+    <div class="cross">➕</div>
+    <h1>MediCare Hospital</h1>
+    <p class="subtitle">Appointment System</p>
+    <div class="divider"></div>
+    <p class="tagline">Compassionate care, seamless scheduling. Book your appointment in minutes.</p>
 
-  <button class="login-btn" onclick="toggleChoice()">Login</button>
+    {% if not user.is_authenticated %}
+    <button class="login-btn" onclick="toggleChoice()">Login</button>
 
-  <div class="choice" id="choicePanel">
-    <a href="/doctor/login/" class="choice-card">
-      <div class="icon">🩺</div>
-      <strong>Doctor</strong>
-      <small style="display:block; opacity:0.6; margin-top:4px;">Login as a doctor</small>
-    </a>
-    <a href="/patient/" class="choice-card">
-      <div class="icon">🧑‍⚕️</div>
-      <strong>Patient</strong>
-      <small style="display:block; opacity:0.6; margin-top:4px;">Book appointment</small>
-    </a>
-  </div>
+    <div class="choice" id="choicePanel">
+        <a href="/doctor/login/" class="choice-card">
+            <div class="icon">🩺</div>
+            <strong>Doctor</strong>
+            <small>Login as a doctor</small>
+        </a>
+        <a href="/patient/" class="choice-card">
+            <div class="icon">🧑‍⚕️</div>
+            <strong>Patient</strong>
+            <small>Book appointment</small>
+        </a>
+    </div>
+    {% else %}
+    <div class="auth-info">
+        <p>Welcome, <strong>{{ user.username }}</strong>!</p>
+        <div class="auth-buttons">
+            <a href="/dashboard/" class="btn-primary">Go to Dashboard</a>
+            <a href="/doctor/logout/" class="btn-secondary">Logout</a>
+        </div>
+    </div>
+    {% endif %}
 
-  <footer>© 2026 MediCare Hospital · All rights reserved</footer>
+    <footer>© 2026 MediCare Hospital · All rights reserved</footer>
 
-  <script>
-    function toggleChoice() {
-      document.getElementById('choicePanel').classList.toggle('show');
-    }
-  </script>
-
+    <script>
+        function toggleChoice() {
+            document.getElementById('choicePanel').classList.toggle('show');
+        }
+    </script>
 </body>
 </html>

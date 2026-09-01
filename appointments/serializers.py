@@ -1,7 +1,8 @@
 from rest_framework import serializers
-from.models import Appointment
+from .models import Appointment
 
 class AppointmentSerializer(serializers.ModelSerializer):
     class Meta:
-        model=Appointment
-        fields='__all__'
+        model = Appointment
+        fields = ['id', 'name', 'phone', 'disease', 'date', 'status', 'created_at']
+        read_only_fields = ['id', 'created_at']

@@ -29,8 +29,9 @@
             <tr>
                 <th>#</th>
                 <th>Patient Name</th>
-                <th>Disease</th>
-                <th>Date</th>
+                <th>📞 Phone</th>
+                <th>🏥 Reason for Visit</th>
+                <th>📅 Date</th>
                 <th>Status</th>
                 <th>Action</th>
             </tr>
@@ -40,27 +41,28 @@
             <tr>
                 <td>{{ forloop.counter }}</td>
                 <td>{{ a.name }}</td>
+                <td>{{ a.phone }}</td>
                 <td>{{ a.disease }}</td>
                 <td>{{ a.date }}</td>
                 <td>
-                    {% if a.status == 'Cancelled' %}
-                    <span style="color:red">Cancelled</span>
+                    {% if a.status == 'cancelled' %}
+                    <span style="color:red; font-weight: bold;">❌ Cancelled</span>
                     {% else %}
-                    <span style="color:green">Confirmed</span>
+                    <span style="color:green; font-weight: bold;">✅ Confirmed</span>
                     {% endif %}
                 </td>
                 <td>
-                    {% if a.status != 'Cancelled' %}
+                    {% if a.status != 'cancelled' %}
                     <a href="/update/{{ a.id }}/" class="btn-edit">Edit</a>
                     <a href="/delete/{{ a.id }}/" class="btn-cancel">Cancel</a>
                     {% else %}
-                    <span style="color:gray">No Action</span>
+                    <span style="color:gray">—</span>
                     {% endif %}
                 </td>
             </tr>
             {% empty %}
             <tr>
-                <td colspan="6" style="text-align:center; color:gray;">No appointments yet!</td>
+                <td colspan="7" style="text-align:center; color:gray;">No appointments yet!</td>
             </tr>
             {% endfor %}
         </tbody>

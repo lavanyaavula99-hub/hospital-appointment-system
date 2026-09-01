@@ -1,18 +1,17 @@
 from django.shortcuts import render, redirect
-from django.contrib.auth import authenticate, login
+from django.contrib.auth import authenticate, login, logout
+from django.core.exceptions import ValidationError
 from .models import Appointment
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
-from.serializers import AppointmentSerializer
+from .serializers import AppointmentSerializer
 from django.utils import timezone
+from django.contrib import messages
 
 
 
 def home(request):
     return render(request, 'appointments/home.html')
-
-def login_page(request):
-    return render(request, 'appointments/login.html')
 
 def doctor_login(request):
     error = ''
@@ -31,10 +30,10 @@ def doctor_login(request):
 
 def doctor_dashboard(request):
     total = Appointment.objects.count()
-    cancelled = Appointment.objects.filter(status='Cancelled').count()
+    cancelled = Appointment.objects.filter(status='cancelled').count()
     patients = total - cancelled
-    confirmed = Appointment.objects.filter(status='Confirmed').count()
-    recent = Appointment.objects.all().order_by('-id')[:5]
+    confirmed = Appointment.objects.filter(status='confirmed').count()
+    recent = Appointment.objects.all().order_by('-created_at')[:5]
     today = timezone.now().date()
     today_appointments = Appointment.objects.filter(date=today)
     
@@ -53,13 +52,55 @@ def doctor_dashboard(request):
 
 def patient_form(request):
     if request.method == 'POST':
-        name = request.POST.get('name')
-        disease = request.POST.get('disease')
+        name = request.POST.get('name', '').strip()
+        phone = request.POST.get('phone', '').strip()
+        disease = request.POST.get('disease', '').strip()
         date = request.POST.get('date')
-        Appointment.objects.create(name=name, disease=disease, date=date)
-        return render(request, 'appointments/confirmation.html', {
-            'name': name, 'disease': disease, 'date': date
-        })
+        
+        # Validation checks
+        errors = []
+        
+        if not name:
+            errors.append('Please enter your full name.')
+        if not phone:
+            errors.append('Please enter your phone number.')
+        if not disease:
+            errors.append('Please enter the reason for your visit.')
+        if not date:
+            errors.append('Please select an appointment date.')
+        
+        if errors:
+            return render(request, 'appointments/patient.html', {'errors': errors})
+        
+        try:
+            # Create appointment with validation
+            appointment = Appointment(
+                name=name,
+                phone=phone,
+                disease=disease,
+                date=date
+            )
+            appointment.full_clean()  # Runs model validation
+            appointment.save()
+            
+            return render(request, 'appointments/confirmation.html', {
+                'name': name,
+                'phone': phone,
+                'disease': disease,
+                'date': date
+            })
+        except ValidationError as e:
+            errors = [str(error) for error in e.messages]
+            return render(request, 'appointments/patient.html', {
+                'errors': errors,
+                'form_data': {
+                    'name': name,
+                    'phone': phone,
+                    'disease': disease,
+                    'date': date
+                }
+            })
+    
     return render(request, 'appointments/patient.html')
 
 def appointment_list(request):
@@ -69,22 +110,62 @@ def appointment_list(request):
     })
 
 def update_appointment(request, id):
-    appointment = Appointment.objects.get(id=id)
-    if request.method == 'POST':
-        appointment.name = request.POST.get('name')
-        appointment.disease = request.POST.get('disease')
-        appointment.date = request.POST.get('date')
-        appointment.save()
+    try:
+        appointment = Appointment.objects.get(id=id)
+    except Appointment.DoesNotExist:
         return redirect('appointment_list')
+    
+    if request.method == 'POST':
+        name = request.POST.get('name', '').strip()
+        phone = request.POST.get('phone', '').strip()
+        disease = request.POST.get('disease', '').strip()
+        date = request.POST.get('date')
+        
+        # Validation checks
+        errors = []
+        
+        if not name:
+            errors.append('Please enter your full name.')
+        if not phone:
+            errors.append('Please enter your phone number.')
+        if not disease:
+            errors.append('Please enter the reason for your visit.')
+        if not date:
+            errors.append('Please select an appointment date.')
+        
+        if errors:
+            return render(request, 'appointments/update.html', {
+                'appointment': appointment,
+                'errors': errors
+            })
+        
+        try:
+            appointment.name = name
+            appointment.phone = phone
+            appointment.disease = disease
+            appointment.date = date
+            appointment.full_clean()  # Runs model validation
+            appointment.save()
+            return redirect('appointment_list')
+        except ValidationError as e:
+            errors = [str(error) for error in e.messages]
+            return render(request, 'appointments/update.html', {
+                'appointment': appointment,
+                'errors': errors
+            })
+    
     return render(request, 'appointments/update.html', {
         'appointment': appointment
     })
 
 
 def delete_appointment(request, id):
-    appointment = Appointment.objects.get(id=id)
-    appointment.status = 'Cancelled'
-    appointment.save()
+    try:
+        appointment = Appointment.objects.get(id=id)
+        appointment.status = 'cancelled'
+        appointment.save()
+    except Appointment.DoesNotExist:
+        pass
     return redirect('appointment_list')
 
 
@@ -98,12 +179,34 @@ def api_appointments(request):
 def api_book(request):
     serializer = AppointmentSerializer(data=request.data)
     if serializer.is_valid():
-        serializer.save()
-        return Response({'message': 'Appointment booked!', 'data': serializer.data})
-    return Response(serializer.errors)
+        try:
+            serializer.save()
+            return Response({
+                'message': 'Appointment booked successfully!',
+                'data': serializer.data
+            }, status=201)
+        except ValidationError as e:
+            return Response({
+                'message': 'Validation error',
+                'errors': e.messages
+            }, status=400)
+    return Response({
+        'message': 'Invalid data',
+        'errors': serializer.errors
+    }, status=400)
 
 @api_view(['DELETE'])
 def api_delete(request, id):
-    appointment = Appointment.objects.get(id=id)
-    appointment.delete()
-    return Response({'message': 'Appointment deleted!'})
+    try:
+        appointment = Appointment.objects.get(id=id)
+        appointment.delete()
+        return Response({'message': 'Appointment deleted successfully!'})
+    except Appointment.DoesNotExist:
+        return Response({
+            'message': 'Appointment not found!'
+        }, status=404)
+
+
+def doctor_logout(request):
+    logout(request)
+    return redirect('home')

@@ -1,0 +1,524 @@
+/* ============================================
+   Home Page Stylesheet
+   Responsive & Optimized Design
+   ============================================ */
+
+:root {
+    --primary-blue-light: #1A6A9A;
+    --primary-blue-dark: #0A3D62;
+    --accent-red: #E74C3C;
+    --text-white: #FFFFFF;
+    --text-light: rgba(255, 255, 255, 0.75);
+    --text-lighter: rgba(255, 255, 255, 0.65);
+    --text-lightest: rgba(255, 255, 255, 0.35);
+    --overlay-light: rgba(255, 255, 255, 0.1);
+    --overlay-lighter: rgba(255, 255, 255, 0.2);
+    --overlay-lightest: rgba(255, 255, 255, 0.25);
+    --border-light: 1px solid rgba(255, 255, 255, 0.1);
+    --border-lighter: 1px solid rgba(255, 255, 255, 0.25);
+    --transition-normal: 0.2s ease;
+    --transition-slow: 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0a3d62, #1a6a9a, #0f4f7a);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--text-white);
+    padding: 20px;
+    position: relative;
+}
+
+/* ============================================
+   Header Icon (Cross/Plus)
+   ============================================ */
+
+.cross {
+    width: 80px;
+    height: 80px;
+    background: var(--text-white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 40px;
+    color: var(--accent-red);
+    animation: bounce 0.8s ease-in-out infinite;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* ============================================
+   Typography
+   ============================================ */
+
+h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.5px;
+}
+
+.subtitle {
+    color: var(--text-lighter);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-size: 13px;
+    font-weight: 500;
+    margin: 0.4rem 0 1rem;
+    opacity: 0.9;
+}
+
+.divider {
+    width: 50px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--accent-red), transparent);
+    margin: 0 auto 1rem;
+    border-radius: 2px;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.6;
+    }
+}
+
+.tagline {
+    color: var(--text-light);
+    max-width: 380px;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+    font-size: 16px;
+}
+
+/* ============================================
+   Buttons
+   ============================================ */
+
+.login-btn {
+    background: linear-gradient(135deg, var(--accent-red), #C0392B);
+    color: var(--text-white);
+    border: none;
+    padding: 13px 36px;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 12px rgba(231, 76, 60, 0.3);
+}
+
+.login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(231, 76, 60, 0.4);
+}
+
+.login-btn:active {
+    transform: translateY(0);
+}
+
+/* ============================================
+   Choice Panel
+   ============================================ */
+
+.choice {
+    display: none;
+    margin-top: 1.5rem;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.choice.show {
+    display: flex;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.choice-card {
+    background: var(--overlay-light);
+    border: var(--border-lighter);
+    border-radius: 16px;
+    padding: 1.5rem;
+    text-decoration: none;
+    color: var(--text-white);
+    min-width: 140px;
+    transition: all var(--transition-slow);
+    backdrop-filter: blur(10px);
+}
+
+.choice-card:hover {
+    background: var(--overlay-lighter);
+    border-color: var(--accent-red);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.choice-card:active {
+    transform: translateY(-2px);
+}
+
+.choice-card .icon {
+    font-size: 32px;
+    margin-bottom: 0.75rem;
+    display: inline-block;
+}
+
+.choice-card strong {
+    display: block;
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.choice-card small {
+    display: block;
+    opacity: 0.7;
+    margin-top: 4px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* ============================================
+   Authenticated User Info
+   ============================================ */
+
+.auth-info {
+    animation: fadeIn 0.4s ease-out;
+}
+
+.auth-info p {
+    font-size: 18px;
+    margin-bottom: 20px;
+    color: var(--text-white);
+}
+
+.auth-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn-primary,
+.btn-secondary {
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    display: inline-block;
+    border: none;
+    text-align: center;
+}
+
+.btn-primary {
+    background: var(--accent-red);
+    color: var(--text-white);
+}
+
+.btn-primary:hover {
+    background: #d63031;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.btn-secondary {
+    background: transparent;
+    border: 2px solid var(--text-white);
+    color: var(--text-white);
+}
+
+.btn-secondary:hover {
+    background: var(--text-white);
+    color: var(--primary-blue-dark);
+    transform: translateY(-2px);
+}
+
+.secondary-link {
+    background: transparent;
+    border: 2px solid var(--text-white);
+    color: var(--text-white);
+}
+
+.secondary-link:hover {
+    background: var(--text-white);
+    color: var(--primary-blue-dark);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================
+   Footer
+   ============================================ */
+
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    border-top: var(--border-light);
+    background: rgba(0, 0, 0, 0.2);
+    color: var(--text-lightest);
+    font-size: 12px;
+    padding: 0.75rem;
+    text-align: center;
+}
+
+/* ============================================
+   Responsive Design
+   ============================================ */
+
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+        padding-bottom: 60px;
+    }
+
+    .cross {
+        width: 70px;
+        height: 70px;
+        margin: 0 auto 1rem;
+        font-size: 35px;
+    }
+
+    h1 {
+        font-size: 2rem;
+        margin-bottom: 0.4rem;
+    }
+
+    .subtitle {
+        font-size: 12px;
+        margin: 0.3rem 0 0.8rem;
+    }
+
+    .divider {
+        width: 40px;
+        margin: 0 auto 0.8rem;
+    }
+
+    .tagline {
+        max-width: 320px;
+        line-height: 1.6;
+        margin-bottom: 1.5rem;
+        font-size: 15px;
+    }
+
+    .login-btn {
+        padding: 11px 28px;
+        font-size: 14px;
+    }
+
+    .choice {
+        gap: 12px;
+    }
+
+    .choice-card {
+        min-width: 130px;
+        padding: 1.2rem 0.8rem;
+    }
+
+    .choice-card .icon {
+        font-size: 28px;
+        margin-bottom: 0.5rem;
+    }
+
+    .choice-card strong {
+        font-size: 15px;
+    }
+
+    .choice-card small {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+        padding-bottom: 50px;
+    }
+
+    .cross {
+        width: 60px;
+        height: 60px;
+        margin: 0 auto 0.8rem;
+        font-size: 30px;
+    }
+
+    h1 {
+        font-size: 1.6rem;
+        margin-bottom: 0.3rem;
+    }
+
+    .subtitle {
+        font-size: 11px;
+        letter-spacing: 1px;
+        margin: 0.2rem 0 0.6rem;
+    }
+
+    .divider {
+        width: 35px;
+        margin: 0 auto 0.6rem;
+    }
+
+    .tagline {
+        max-width: 280px;
+        line-height: 1.5;
+        margin-bottom: 1.2rem;
+        font-size: 14px;
+    }
+
+    .login-btn {
+        padding: 10px 24px;
+        font-size: 13px;
+    }
+
+    .choice {
+        margin-top: 1rem;
+        gap: 10px;
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .choice-card {
+        min-width: unset;
+        width: 100%;
+        padding: 1rem 0.8rem;
+    }
+
+    .choice-card .icon {
+        font-size: 26px;
+        margin-bottom: 0.4rem;
+    }
+
+    .choice-card strong {
+        font-size: 14px;
+    }
+
+    .choice-card small {
+        font-size: 11px;
+    }
+
+    footer {
+        font-size: 11px;
+        padding: 0.6rem;
+    }
+}
+
+/* ============================================
+   Accessibility
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    body {
+        background: linear-gradient(135deg, #051a27, #0d3d52, #0a2f42);
+    }
+
+    .cross {
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+    }
+}
+
+/* ============================================
+   Focus States for Accessibility
+   ============================================ */
+
+.login-btn:focus,
+.choice-card:focus {
+    outline: 2px solid var(--accent-red);
+    outline-offset: 2px;
+}
+
+/* ============================================
+   Print Styles
+   ============================================ */
+
+@media print {
+    body {
+        background: white;
+        color: black;
+        padding: 20px;
+    }
+
+    .cross {
+        background: #F0F0F0;
+    }
+
+    footer {
+        border-top: 1px solid #DDD;
+        color: #666;
+    }
+
+    .login-btn,
+    .choice-card {
+        display: none;
+    }
+}

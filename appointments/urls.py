@@ -3,8 +3,8 @@ from . import views
 
 urlpatterns = [
     path('', views.home, name='home'),
-    path('login/', views.login_page, name='login'),
     path('doctor/login/', views.doctor_login, name='doctor_login'),
+    path('doctor/logout/', views.doctor_logout, name='doctor_logout'),
     path('patient/', views.patient_form, name='patient_form'),
     path('appointments/', views.appointment_list, name='appointment_list'),
     path('update/<int:id>/', views.update_appointment, name='update'),

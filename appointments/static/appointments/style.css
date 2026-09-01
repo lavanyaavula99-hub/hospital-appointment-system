@@ -22,7 +22,9 @@ body {
     box-shadow: 0px 4px 15px gray;
 }
 
-h1, h2, h3 {
+h1,
+h2,
+h3 {
     color: steelblue;
     margin-bottom: 15px;
 }
@@ -53,9 +55,7 @@ button {
     margin-top: 10px;
 }
 
-button:hover {
-    background: dodgerblue;
-}
+
 
 a {
     color: steelblue;
@@ -128,9 +128,7 @@ a {
     font-size: 15px;
 }
 
-.sidebar a:hover {
-    background: dodgerblue;
-}
+
 
 .main-content {
     margin-left: 240px;
@@ -199,12 +197,45 @@ tr:hover {
 }
 
 .btn-cancel {
-    background: red;
+    background: #e74c3c;
     color: white;
-    padding: 5px 12px;
-    border-radius: 5px;
+    padding: 8px 16px;
+    border-radius: 6px;
     text-decoration: none;
     font-size: 13px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: inline-block;
+    border: 1px solid #e74c3c;
+}
+
+.btn-cancel:hover {
+    background: white;
+    color: #e74c3c;
+    border-color: #e74c3c;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(231, 76, 60, 0.3);
+}
+
+.btn-confirm {
+    background: #27ae60;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: inline-block;
+    border: 1px solid #27ae60;
+}
+
+.btn-confirm:hover {
+    background: white;
+    color: #27ae60;
+    border-color: #27ae60;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(39, 174, 96, 0.3);
 }
 
 .logout-btn {
@@ -216,10 +247,30 @@ tr:hover {
 }
 
 .logout-btn a {
-    background: lightblue;
-    color: steelblue;
-    padding: 10px 30px;
-    border-radius: 8px;
+    background: #e74c3c;
+    color: white;
+    padding: 12px 24px;
+
     text-decoration: none;
-    font-weight: bold;
+    font-weight: 600;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    border: 2px solid #e74c3c;
+}
+
+
+
+.logout-btn a:active {
+    transform: translateY(-1px);
+}
+
+/* Status badges - Make them look like proper styled badges in tables */
+td .btn-cancel,
+td .btn-confirm {
+    display: inline-block;
+    cursor: default;
+    user-select: none;
 }

@@ -13,12 +13,12 @@
 <body>
 
 <div class="sidebar">
-    <div class="sidebar-brand">🏥 MediCare</div>
+    <div class="sidebar-brand">MediCare</div>
     <a href="/dashboard/"><i class="bi bi-grid"></i> Dashboard</a>
     <a href="/appointments/"><i class="bi bi-calendar-check"></i> Appointments</a>
     <a href="/"><i class="bi bi-house"></i> Home</a>
-    <div class="logout-btn">
-        <a href="/"><i class="bi bi-box-arrow-left"></i> Logout</a>
+    <div class="">
+        <a href="/doctor/logout/"><i class="bi bi-box-arrow-left"></i> Logout</a>
     </div>
 </div>
 
@@ -27,7 +27,7 @@
     <!-- Topbar -->
     <div class="topbar d-flex justify-content-between align-items-center">
         <div>
-            <h5>👨‍⚕️ Welcome, Dr. {{ doctor_name }}!</h5>
+            <h5>Welcome, Dr. {{ doctor_name }}!</h5>
             <small class="text-muted">Hospital Appointment System</small>
         </div>
         <div>
@@ -66,7 +66,7 @@
 
     <!-- Today's Appointments -->
     <div class="table-card mb-4">
-        <h5 style="color:steelblue">📅 Today's Appointments</h5>
+        <h5 style="color:steelblue">Today's Appointments</h5>
         <table class="table table-bordered">
             <thead>
                 <tr>
@@ -83,10 +83,10 @@
                     <td>{{ a.name }}</td>
                     <td>{{ a.disease }}</td>
                     <td>
-                        {% if a.status == 'Cancelled' %}
-                        <span style="color:red">Cancelled</span>
+                        {% if a.status == 'cancelled' %}
+                        <span class="btn-cancel">Cancelled</span>
                         {% else %}
-                        <span style="color:green">Confirmed</span>
+                        <span class="btn-confirm">Confirmed</span>
                         {% endif %}
                     </td>
                 </tr>
@@ -101,7 +101,7 @@
 
     <!-- Recent Appointments -->
     <div class="table-card">
-        <h5 style="color:steelblue">🕐 Recent Appointments</h5>
+        <h5 style="color:steelblue">Recent Appointments</h5>
         <table class="table table-bordered">
             <thead>
                 <tr>
@@ -120,10 +120,10 @@
                     <td>{{ a.disease }}</td>
                     <td>{{ a.date }}</td>
                     <td>
-                        {% if a.status == 'Cancelled' %}
-                        <span style="color:red">Cancelled</span>
+                        {% if a.status == 'cancelled' %}
+                        <span class="btn-cancel">Cancelled</span>
                         {% else %}
-                        <span style="color:green">Confirmed</span>
+                        <span class="btn-confirm">Confirmed</span>
                         {% endif %}
                     </td>
                 </tr>
